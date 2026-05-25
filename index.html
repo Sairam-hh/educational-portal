@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>EduVerse | Learn Without Limits</title>
+<meta name="description" content="EduVerse — master in-demand skills with world-class instructors, hands-on projects, and a vibrant global community."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============ THEME TOKENS ============ */
+:root{
+  --bg:#f7f8fb;--surface:#ffffff;--text:#0f172a;--muted:#475569;
+  --border:#e5e7eb;--accent:#6366f1;--accent-2:#06b6d4;--accent-3:#ec4899;
+  --shadow:0 10px 30px -10px rgba(15,23,42,.18);
+  --radius:14px;
+  --grad:linear-gradient(135deg,var(--accent),var(--accent-2));
+  --grad-2:linear-gradient(135deg,var(--accent-3),var(--accent));
+}
+html.dark{
+  --bg:#0b1020;--surface:#0f172a;--text:#e2e8f0;--muted:#94a3b8;
+  --border:rgba(255,255,255,.08);--accent:#818cf8;--accent-2:#22d3ee;--accent-3:#f472b6;
+  --shadow:0 10px 40px -15px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:'Outfit',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;transition:background .35s,color .35s;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{width:min(1180px,92%);margin:0 auto}
+
+/* ============ HEADER ============ */
+header.site{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:saturate(160%) blur(14px);
+  background:color-mix(in oklab,var(--bg) 78%,transparent);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;letter-spacing:.2px}
+.logo .mark{width:38px;height:38px;border-radius:11px;background:var(--grad);display:grid;place-items:center;color:#fff;box-shadow:var(--shadow)}
+.logo .mark svg{width:22px;height:22px}
+.nav-links{display:flex;gap:6px;align-items:center}
+.nav-links a{padding:8px 12px;border-radius:9px;font-size:.95rem;color:var(--muted);transition:.2s}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:color-mix(in oklab,var(--accent) 10%,transparent)}
+.nav-links a.active{color:var(--accent);font-weight:600}
+.actions{display:flex;align-items:center;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);
+  padding:9px 16px;border-radius:10px;font-weight:600;font-size:.92rem;cursor:pointer;transition:.2s;font-family:inherit}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn.primary{background:var(--grad);color:#fff;border-color:transparent}
+.btn.ghost{background:transparent}
+.icon-btn{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--border);background:var(--surface);cursor:pointer;color:var(--text);transition:.2s}
+.icon-btn:hover{background:color-mix(in oklab,var(--accent) 10%,transparent)}
+.icon-btn svg{width:18px;height:18px}
+.menu-btn{display:none}
+@media(max-width:980px){
+  .nav-links{display:none}
+  .menu-btn{display:grid}
+  .actions .btn{display:none}
+}
+
+/* ============ FULLSCREEN MOBILE OVERLAY ============ */
+.mob-overlay{display:none;position:fixed;inset:0;z-index:99;background:var(--bg);
+  flex-direction:column;opacity:0;transform:translateY(-12px);
+  transition:opacity .35s ease,transform .35s ease;pointer-events:none}
+.mob-overlay.open{display:flex;opacity:1;transform:none;pointer-events:auto}
+.mob-head{display:flex;align-items:center;justify-content:space-between;
+  padding:14px calc((100% - min(1180px,92%))/2 + min(1180px,92%)*.04);
+  border-bottom:1px solid var(--border)}
+.mob-body{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:24px;overflow-y:auto}
+.mob-body a{width:100%;max-width:400px;padding:17px 24px;border-radius:14px;font-size:1.22rem;font-weight:700;
+  color:var(--text);text-align:center;border:1px solid var(--border);background:var(--surface);transition:.2s}
+.mob-body a:hover,.mob-body a.active{background:color-mix(in oklab,var(--accent) 10%,transparent);
+  border-color:color-mix(in oklab,var(--accent) 30%,transparent);color:var(--accent)}
+.mob-foot{display:flex;flex-direction:column;gap:10px;padding:22px;border-top:1px solid var(--border)}
+.mob-foot .btn{justify-content:center;padding:14px;font-size:1rem;border-radius:12px}
+
+/* ============ SECTIONS BASE ============ */
+section.s{padding:90px 0;position:relative;overflow:hidden}
+section.s.alt{background:var(--surface)}
+@media(max-width:640px){section.s{padding:64px 0}}
+.s-head{text-align:center;max-width:720px;margin:0 auto 50px}
+.s-eyebrow{color:var(--accent);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;margin-bottom:10px}
+.s-title{font-size:clamp(1.7rem,3.6vw,2.6rem);font-weight:800;margin:0 0 12px;letter-spacing:-.5px}
+.s-sub{color:var(--muted);font-size:1.02rem}
+.grid{display:grid;gap:22px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;transition:.3s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:color-mix(in oklab,var(--accent) 35%,var(--border))}
+.card .ico{width:46px;height:46px;border-radius:12px;background:var(--grad);display:grid;place-items:center;color:#fff;margin-bottom:14px;font-size:1.2rem}
+.card h3{margin:0 0 8px;font-size:1.1rem;font-weight:700}
+.card p{margin:0;color:var(--muted);font-size:.93rem}
+.tag{display:inline-block;background:color-mix(in oklab,var(--accent) 12%,transparent);color:var(--accent);font-size:.75rem;padding:4px 10px;border-radius:999px;font-weight:600;margin-bottom:8px}
+
+/* ============ ANIMATIONS ============ */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .75s ease,transform .75s ease}
+.reveal.in{opacity:1;transform:none}
+.rev-l{opacity:0;transform:translateY(32px);transition:opacity .75s ease,transform .75s ease}
+.rev-l.in{opacity:1;transform:none}
+.rev-r{opacity:0;transform:translateY(32px);transition:opacity .75s ease,transform .75s ease}
+.rev-r.in{opacity:1;transform:none}
+@media(min-width:761px){.rev-l{transform:translateX(-42px)}.rev-r{transform:translateX(42px)}}
+.rev-scale{opacity:0;transform:scale(.9);transition:opacity .7s ease,transform .7s ease}
+.rev-scale.in{opacity:1;transform:scale(1)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes gradient-shift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes spin-slow{to{transform:rotate(360deg)}}
+@keyframes ripple{0%{transform:scale(1);opacity:.5}100%{transform:scale(2.4);opacity:0}}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ============ 1. HERO ============ */
+.hero{position:relative;min-height:100vh;display:grid;place-items:center;overflow:hidden;padding:130px 0 80px;color:#fff;text-align:center}
+.hero-bg{position:absolute;inset:0;z-index:0;background:linear-gradient(135deg,#080b18 0%,#111827 35%,#0c1a2e 65%,#060914 100%)}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:.28}
+.hero-overlay{position:absolute;inset:0;z-index:2;
+  background:linear-gradient(120deg,rgba(8,11,24,.88),rgba(99,102,241,.42) 55%,rgba(6,182,212,.35))}
+.hero-grid{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:60px 60px}
+.hblob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.38;pointer-events:none;z-index:2}
+.hblob-1{width:min(420px,65vw);height:min(420px,65vw);background:radial-gradient(#6366f1,transparent);top:-80px;right:-50px;animation:float 9s ease-in-out infinite}
+.hblob-2{width:min(300px,55vw);height:min(300px,55vw);background:radial-gradient(#06b6d4,transparent);bottom:-40px;left:-40px;animation:float 12s ease-in-out infinite reverse}
+.hblob-3{width:min(240px,45vw);height:min(240px,45vw);background:radial-gradient(#ec4899,transparent);top:40%;left:5%;animation:float 10s ease-in-out infinite 2s}
+.hero-inner{position:relative;z-index:3;max-width:900px;margin:0 auto}
+.eyebrow-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);font-size:.85rem;margin-bottom:22px;backdrop-filter:blur(8px)}
+.hero h1{font-size:clamp(2.4rem,6.5vw,5rem);line-height:1.03;font-weight:800;letter-spacing:-2px;margin-bottom:20px}
+.grad-text{background:linear-gradient(90deg,#fff 20%,#a5f3fc 55%,#c7d2fe);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200%;animation:gradient-shift 5s ease infinite}
+.hero p{font-size:clamp(1rem,2vw,1.22rem);opacity:.88;max-width:660px;margin:0 auto 30px}
+.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-w{background:#fff;color:var(--accent);border:none;padding:13px 24px;border-radius:11px;font-weight:700;font-size:.97rem;cursor:pointer;font-family:inherit;transition:.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-w:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.btn-gw{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.26);color:#fff;padding:13px 24px;border-radius:11px;font-weight:600;font-size:.97rem;cursor:pointer;font-family:inherit;transition:.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-gw:hover{background:rgba(255,255,255,.2)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:48px}
+.h-stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:16px 22px;backdrop-filter:blur(10px);text-align:center;min-width:110px}
+.h-stat b{display:block;font-size:1.6rem;font-weight:800;line-height:1.1}
+.h-stat span{font-size:.78rem;opacity:.82}
+/* Scroll indicator */
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,.55);font-size:.75rem;animation:float 2.5s ease-in-out infinite}
+.scroll-hint svg{width:22px;height:22px}
+
+/* ============ 2. TRUSTED BY (TICKER) ============ */
+.trusted{padding:32px 0;background:var(--surface);border-bottom:1px solid var(--border);overflow:hidden}
+.ticker-wrap{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.ticker-track{display:flex;gap:0;width:max-content;animation:ticker 28s linear infinite}
+.ticker-track:hover{animation-play-state:paused}
+.ticker-item{display:flex;align-items:center;gap:8px;padding:10px 32px;font-weight:700;font-size:1rem;color:var(--muted);white-space:nowrap;border-right:1px solid var(--border);transition:.2s}
+.ticker-item:hover{color:var(--accent)}
+.ticker-item span{font-size:1.2rem}
+
+/* ============ 3. ABOUT INTRO ============ */
+.about-split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+@media(max-width:780px){.about-split{grid-template-columns:1fr;gap:36px}}
+.about-img{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3}
+.about-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.about-img:hover img{transform:scale(1.04)}
+.about-img::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(99,102,241,.22),rgba(6,182,212,.14));pointer-events:none;border-radius:22px}
+.ab-badge{position:absolute;bottom:18px;left:18px;background:rgba(15,23,42,.84);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);color:#fff;padding:10px 14px;border-radius:12px;font-size:.82rem;display:flex;align-items:center;gap:8px;font-weight:600}
+.ab-dot{width:8px;height:8px;background:#22c55e;border-radius:50%;flex-shrink:0;position:relative}
+.ab-dot::after{content:"";position:absolute;inset:-3px;border-radius:50%;background:rgba(34,197,94,.3);animation:ripple 1.5s ease-out infinite}
+.about-text h2{font-size:clamp(1.7rem,3vw,2.4rem);font-weight:800;letter-spacing:-.5px;line-height:1.18;margin-bottom:16px}
+.about-text p{color:var(--muted);margin-bottom:13px;font-size:1rem}
+.chip-row{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:color-mix(in oklab,var(--accent) 9%,transparent);border:1px solid color-mix(in oklab,var(--accent) 22%,transparent);border-radius:999px;font-size:.86rem;font-weight:600;color:var(--accent)}
+.ab-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.ab-stat{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;text-align:center;transition:.3s}
+.ab-stat:hover{border-color:color-mix(in oklab,var(--accent) 30%,var(--border));transform:translateY(-2px)}
+.ab-stat b{display:block;font-size:1.5rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ab-stat span{font-size:.8rem;color:var(--muted)}
+
+/* ============ 4. COURSES ============ */
+.course-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:.35s}
+.course-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:color-mix(in oklab,var(--accent) 30%,var(--border))}
+.course-thumb{height:148px;position:relative;overflow:hidden}
+.course-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.course-card:hover .course-thumb img{transform:scale(1.07)}
+.course-thumb-placeholder{width:100%;height:100%}
+.ct1{background:linear-gradient(135deg,#6366f1,#06b6d4)}
+.ct2{background:linear-gradient(135deg,#f59e0b,#ef4444)}
+.ct3{background:linear-gradient(135deg,#10b981,#06b6d4)}
+.ct4{background:linear-gradient(135deg,#8b5cf6,#ec4899)}
+.ct5{background:linear-gradient(135deg,#0ea5e9,#6366f1)}
+.ct6{background:linear-gradient(135deg,#f43f5e,#f59e0b)}
+.course-thumb .c-level{position:absolute;top:12px;right:12px;background:rgba(15,23,42,.78);backdrop-filter:blur(8px);color:#fff;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px}
+.course-body{padding:18px}
+.course-meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.83rem;margin-top:10px}
+.course-rating{color:#f59e0b;font-weight:700}
+.course-enroll{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-top:1px solid var(--border)}
+.course-price{font-weight:800;font-size:1.05rem}
+.enroll-btn{background:var(--grad);color:#fff;border:none;padding:8px 16px;border-radius:9px;font-weight:600;font-size:.83rem;cursor:pointer;font-family:inherit;transition:.2s}
+.enroll-btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(99,102,241,.35)}
+.courses-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:36px}
+.c-tab{padding:9px 18px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-size:.88rem;font-weight:600;cursor:pointer;color:var(--muted);transition:.2s;font-family:inherit}
+.c-tab.active,.c-tab:hover{background:var(--grad);color:#fff;border-color:transparent}
+
+/* ============ 5. INSTRUCTORS ============ */
+.instr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+@media(max-width:900px){.instr-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.instr-grid{grid-template-columns:repeat(2,1fr);gap:14px}}
+.instr-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px 18px;text-align:center;transition:.35s;position:relative;overflow:hidden}
+.instr-card::after{content:"";position:absolute;inset:0;opacity:0;transition:.35s;background:radial-gradient(ellipse 90% 60% at 50% 0%,color-mix(in oklab,var(--accent) 7%,transparent),transparent)}
+.instr-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.instr-card:hover::after{opacity:1}
+.instr-av{width:80px;height:80px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;font-size:1.5rem;font-weight:800;color:#fff;animation:float 5s ease-in-out infinite}
+.instr-card:nth-child(2) .instr-av{animation-delay:.8s}
+.instr-card:nth-child(3) .instr-av{animation-delay:1.6s}
+.instr-card:nth-child(4) .instr-av{animation-delay:2.4s}
+.ia1{background:var(--grad)}.ia2{background:var(--grad-2)}.ia3{background:linear-gradient(135deg,#10b981,#06b6d4)}.ia4{background:linear-gradient(135deg,#f59e0b,#ef4444)}
+.instr-card h3{font-size:1rem;font-weight:700;margin-bottom:4px}
+.instr-role{color:var(--accent);font-size:.8rem;font-weight:600;margin-bottom:6px}
+.instr-bio{color:var(--muted);font-size:.82rem;line-height:1.5}
+.instr-stats{display:flex;justify-content:center;gap:16px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+.instr-stat{text-align:center}
+.instr-stat b{display:block;font-size:.92rem;font-weight:800}
+.instr-stat span{font-size:.7rem;color:var(--muted)}
+
+/* ============ 6. FEATURES ============ */
+.feat-split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+@media(max-width:780px){.feat-split{grid-template-columns:1fr;gap:36px}}
+.feat-list{display:grid;gap:18px}
+.feat-item{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;border-radius:14px;border:1px solid var(--border);background:var(--surface);transition:.3s}
+.feat-item:hover{transform:translateX(6px);box-shadow:var(--shadow);border-color:color-mix(in oklab,var(--accent) 25%,var(--border))}
+.feat-ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.2rem;flex-shrink:0}
+.fi1{background:linear-gradient(135deg,#6366f1,#06b6d4)}
+.fi2{background:linear-gradient(135deg,#f59e0b,#ef4444)}
+.fi3{background:linear-gradient(135deg,#10b981,#06b6d4)}
+.fi4{background:linear-gradient(135deg,#8b5cf6,#ec4899)}
+.fi5{background:linear-gradient(135deg,#f43f5e,#f59e0b)}
+.fi6{background:linear-gradient(135deg,#0ea5e9,#6366f1)}
+.feat-text h4{font-size:1rem;font-weight:700;margin-bottom:4px}
+.feat-text p{font-size:.87rem;color:var(--muted);margin:0}
+.feat-visual{border-radius:22px;overflow:hidden;position:relative;min-height:480px;background:linear-gradient(135deg,#1e1b4b,#0c1a2e)}
+@media(max-width:780px){.feat-visual{min-height:220px}}
+.feat-visual img{width:100%;height:100%;object-fit:cover;opacity:.85;transition:transform .6s}
+.feat-visual:hover img{transform:scale(1.04)}
+.feat-badges{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;gap:10px}
+.fv-b{display:inline-flex;align-items:center;gap:8px;background:rgba(15,23,42,.82);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);color:#fff;padding:10px 14px;border-radius:12px;font-size:.82rem;font-weight:600;width:fit-content}
+
+/* ============ 7. ACHIEVEMENTS (dark bg) ============ */
+.achv{position:relative;overflow:hidden;color:#fff;padding:110px 0}
+.achv-bg{position:absolute;inset:0;z-index:0;background:linear-gradient(135deg,#0c0e1a,#1a1040 45%,#0d1a2e)}
+.achv-glow{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(99,102,241,.28),transparent 65%)}
+.achv-particles{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.achv .container{position:relative;z-index:2}
+.achv .s-eyebrow{color:#a5f3fc}
+.achv .s-sub{color:rgba(255,255,255,.78)}
+.achv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:44px}
+@media(max-width:760px){.achv-grid{grid-template-columns:repeat(2,1fr)}}
+.achv-item{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);padding:28px 16px;border-radius:16px;text-align:center;backdrop-filter:blur(8px);transition:.3s;position:relative;overflow:hidden}
+.achv-item::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad)}
+.achv-item:hover{background:rgba(255,255,255,.13);transform:translateY(-4px)}
+.achv-icon{font-size:1.6rem;display:block;margin-bottom:10px}
+.achv-num{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:800;background:linear-gradient(90deg,#fff,#a5f3fc);-webkit-background-clip:text;background-clip:text;color:transparent;display:block;line-height:1.1}
+.achv-label{font-size:.85rem;opacity:.78;margin-top:5px;display:block}
+
+/* ============ 8. TESTIMONIALS ============ */
+.t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:900px){.t-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.t-grid{grid-template-columns:1fr}}
+.t-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px;transition:.35s;position:relative}
+.t-card::before{content:"\201C";position:absolute;top:10px;right:18px;font-size:4.5rem;line-height:1;color:color-mix(in oklab,var(--accent) 18%,transparent);font-family:Georgia,serif;pointer-events:none}
+.t-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.t-stars{color:#f59e0b;margin-bottom:10px;font-size:.95rem;letter-spacing:2px}
+.t-quote{font-style:italic;color:var(--muted);font-size:.95rem;line-height:1.72;margin:0 0 18px}
+.t-who{display:flex;align-items:center;gap:12px}
+.t-av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:.9rem;flex-shrink:0}
+.t-who strong{display:block;font-size:.93rem}
+.t-who small{color:var(--muted);font-size:.78rem}
+
+/* ============ 9. EVENTS + BLOG ============ */
+.eb-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+@media(max-width:820px){.eb-grid{grid-template-columns:1fr}}
+.eb-col h3{font-size:1.3rem;font-weight:800;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid var(--border);display:flex;align-items:center;gap:10px}
+.event-item{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:14px;border:1px solid var(--border);background:var(--surface);margin-bottom:14px;transition:.3s;cursor:pointer}
+.event-item:hover{border-color:color-mix(in oklab,var(--accent) 28%,var(--border));transform:translateX(4px);box-shadow:var(--shadow)}
+.ev-date{min-width:52px;background:var(--grad);border-radius:10px;padding:8px 6px;text-align:center;color:#fff;flex-shrink:0}
+.ev-date .ev-day{font-size:1.3rem;font-weight:800;line-height:1;display:block}
+.ev-date .ev-mon{font-size:.68rem;opacity:.9;text-transform:uppercase;font-weight:600}
+.ev-body h4{font-size:.95rem;font-weight:700;margin-bottom:4px}
+.ev-body p{font-size:.82rem;color:var(--muted);margin:0}
+.ev-tag{font-size:.7rem;padding:2px 8px;border-radius:999px;font-weight:700;margin-bottom:6px;display:inline-block}
+.evt-workshop{background:color-mix(in oklab,var(--accent) 12%,transparent);color:var(--accent)}
+.evt-meetup{background:color-mix(in oklab,#10b981 12%,transparent);color:#10b981}
+.evt-live{background:color-mix(in oklab,#f59e0b 12%,transparent);color:#d97706}
+.blog-item{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:14px;border:1px solid var(--border);background:var(--surface);margin-bottom:14px;transition:.3s;cursor:pointer}
+.blog-item:hover{border-color:color-mix(in oklab,var(--accent) 28%,var(--border));transform:translateX(4px);box-shadow:var(--shadow)}
+.blog-thumb{width:64px;height:64px;border-radius:10px;flex-shrink:0;display:grid;place-items:center;font-size:1.8rem}
+.blog-body h4{font-size:.93rem;font-weight:700;margin-bottom:4px}
+.blog-body p{font-size:.82rem;color:var(--muted);margin:0}
+.blog-meta{font-size:.73rem;color:var(--muted);margin-top:6px}
+
+/* ============ 10. FAQ + CONTACT ============ */
+.faq-contact{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start}
+@media(max-width:820px){.faq-contact{grid-template-columns:1fr;gap:36px}}
+.faq-col h3{font-size:1.25rem;font-weight:800;margin-bottom:20px}
+.faq-item{border:1px solid var(--border);border-radius:13px;margin-bottom:10px;overflow:hidden;background:var(--surface);transition:border-color .25s}
+.faq-item.open{border-color:color-mix(in oklab,var(--accent) 35%,var(--border))}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;cursor:pointer;font-weight:600;font-size:.96rem;gap:12px;user-select:none}
+.faq-q:hover{background:color-mix(in oklab,var(--accent) 4%,transparent)}
+.faq-icon{width:28px;height:28px;border-radius:8px;background:color-mix(in oklab,var(--accent) 10%,transparent);color:var(--accent);display:grid;place-items:center;flex-shrink:0;font-size:1.1rem;font-weight:700;transition:transform .3s,background .25s}
+.faq-item.open .faq-icon{background:var(--accent);color:#fff;transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-a-inner{padding:0 18px 16px;color:var(--muted);font-size:.92rem;line-height:1.72}
+.faq-item.open .faq-a{max-height:240px}
+/* Contact form */
+.contact-form-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:30px 26px;box-shadow:var(--shadow)}
+@media(max-width:480px){.contact-form-card{padding:22px 16px}}
+.cf-title{font-size:1.15rem;font-weight:800;margin-bottom:18px}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:13px}
+@media(max-width:560px){.cf-row{grid-template-columns:1fr}}
+.cf-f{display:grid;gap:5px;margin-bottom:13px}
+.cf-f label{font-size:.8rem;font-weight:600;color:var(--muted)}
+.cf-f input,.cf-f textarea,.cf-f select{font-family:inherit;font-size:.92rem;padding:11px 13px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);width:100%;transition:.2s;outline:none}
+.cf-f input:focus,.cf-f textarea:focus,.cf-f select:focus{border-color:var(--accent);background:var(--surface);box-shadow:0 0 0 3px color-mix(in oklab,var(--accent) 14%,transparent)}
+.cf-f textarea{min-height:110px;resize:vertical}
+.cf-btn{width:100%;padding:13px;border-radius:11px;background:var(--grad);color:#fff;border:none;font-family:inherit;font-size:.97rem;font-weight:700;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.cf-btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(99,102,241,.35)}
+.cf-success{display:none;text-align:center;padding:22px;color:#10b981;font-weight:600}
+.cf-success span{font-size:2.4rem;display:block;margin-bottom:8px}
+
+/* ============ CTA BAND ============ */
+.cta-band{position:relative;overflow:hidden;padding:110px 0;text-align:center;color:#fff}
+.cta-band-bg{position:absolute;inset:0;z-index:0;background:var(--grad)}
+.cta-band-overlay{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 70% 80% at 28% 50%,rgba(255,255,255,.13),transparent 58%),radial-gradient(ellipse 50% 60% at 82% 30%,rgba(0,0,0,.14),transparent 55%)}
+.cta-orb{position:absolute;border-radius:50%;filter:blur(65px);pointer-events:none;z-index:0}
+.cta-o1{width:min(380px,60vw);height:min(380px,60vw);background:rgba(255,255,255,.13);top:-80px;right:-60px}
+.cta-o2{width:min(260px,45vw);height:min(260px,45vw);background:rgba(0,0,0,.18);bottom:-40px;left:-40px}
+.cta-band .container{position:relative;z-index:2}
+.cta-band h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:800;letter-spacing:-.8px;margin-bottom:14px}
+.cta-band p{font-size:1.08rem;opacity:.9;max-width:560px;margin:0 auto 30px}
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* ============ FOOTER ============ */
+footer.site{background:var(--surface);border-top:1px solid var(--border);padding:60px 0 22px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px;margin-bottom:36px}
+@media(max-width:820px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.foot-grid{grid-template-columns:1fr}}
+.foot-grid h4{font-size:.92rem;margin:0 0 14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.foot-grid ul{list-style:none;display:grid;gap:8px}
+.foot-grid a{color:var(--muted);font-size:.91rem;transition:.2s}
+.foot-grid a:hover{color:var(--accent)}
+.socials{display:flex;gap:10px;margin-top:14px}
+.socials a{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--border);border-radius:10px;color:var(--muted);transition:.2s}
+.socials a:hover{color:var(--accent);border-color:var(--accent)}
+.copyright{text-align:center;padding-top:22px;border-top:1px solid var(--border);color:var(--muted);font-size:.86rem}
+#toTop{position:fixed;bottom:24px;right:24px;width:46px;height:46px;border-radius:50%;background:var(--grad);color:#fff;border:0;display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;box-shadow:var(--shadow);z-index:40;font-size:1.1rem}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{transform:translateY(-3px)}
+.pt{position:absolute;border-radius:50%;background:rgba(255,255,255,.12)}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site">
+  <div class="container nav">
+    <a href="index.html" class="logo">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </span>
+      EduVerse
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About</a>
+      <a href="#">Courses</a>
+      <a href="#">Testimonials</a>
+      <a href="#">Events</a>
+      <a href="#">Blog</a>
+      <a href="#">FAQ</a>
+      <a href="#">Contact</a>
+    </nav>
+    <div class="actions">
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle theme"></button>
+      <button class="btn ghost">Login</button>
+      <button class="btn primary">Sign Up</button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ FULLSCREEN MOBILE OVERLAY ============ -->
+<div class="mob-overlay" id="mobOverlay">
+  <div class="mob-head">
+    <a href="index.html" class="logo" onclick="closeMenu()">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+      EduVerse
+    </a>
+    <button class="icon-btn" id="closeMenuBtn" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="mob-body">
+    <a href="index.html" class="active" onclick="closeMenu()">Home</a>
+    <a href="about.html" onclick="closeMenu()">About</a>
+    <a href="#" onclick="closeMenu()">Courses</a>
+    <a href="#" onclick="closeMenu()">Testimonials</a>
+    <a href="#" onclick="closeMenu()">Events</a>
+    <a href="#" onclick="closeMenu()">Blog</a>
+    <a href="#" onclick="closeMenu()">FAQ</a>
+    <a href="#" onclick="closeMenu()">Contact</a>
+  </div>
+  <div class="mob-foot">
+    <button class="btn primary" onclick="closeMenu()">Sign Up Free →</button>
+    <button class="btn ghost" style="border:1px solid var(--border);justify-content:center" onclick="closeMenu()">Login</button>
+  </div>
+</div>
+
+<!-- ======================================================
+     SECTION 1 · HERO
+====================================================== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <video class="hero-video" autoplay muted loop playsinline>
+    <source src="https://cdn.coverr.co/videos/coverr-students-studying-in-a-library-2633/1080p.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-grid"></div>
+  <div class="hblob hblob-1"></div>
+  <div class="hblob hblob-2"></div>
+  <div class="hblob hblob-3"></div>
+  <div class="container hero-inner">
+    <span class="eyebrow-pill reveal">🎓 Trusted by 50,000+ learners worldwide</span>
+    <h1 class="reveal" style="transition-delay:.1s">Learn without limits,<br><span class="grad-text">anywhere you are.</span></h1>
+    <p class="reveal" style="transition-delay:.2s">Master in-demand skills with world-class instructors, hands-on projects, and a vibrant global community — all in one beautiful platform.</p>
+    <div class="hero-cta reveal" style="transition-delay:.3s">
+      <button class="btn-w">Explore Courses →</button>
+      <button class="btn-gw">▶ Watch Demo</button>
+    </div>
+    <div class="hero-stats reveal" style="transition-delay:.4s">
+      <div class="h-stat"><b>50K+</b><span>Active Students</span></div>
+      <div class="h-stat"><b>300+</b><span>Expert Courses</span></div>
+      <div class="h-stat"><b>120+</b><span>Instructors</span></div>
+      <div class="h-stat"><b>98%</b><span>Satisfaction</span></div>
+      <div class="h-stat"><b>140</b><span>Countries</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    scroll
+  </div>
+</section>
+
+<!-- ======================================================
+     SECTION 2 · TRUSTED BY (TICKER)
+====================================================== -->
+<div class="trusted">
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <div class="ticker-item"><span>🏢</span>Google</div>
+      <div class="ticker-item"><span>💼</span>Meta</div>
+      <div class="ticker-item"><span>💳</span>Stripe</div>
+      <div class="ticker-item"><span>🎬</span>Netflix</div>
+      <div class="ticker-item"><span>🏠</span>Airbnb</div>
+      <div class="ticker-item"><span>🛍️</span>Shopify</div>
+      <div class="ticker-item"><span>🎨</span>Figma</div>
+      <div class="ticker-item"><span>📝</span>Notion</div>
+      <div class="ticker-item"><span>▲</span>Vercel</div>
+      <div class="ticker-item"><span>⚡</span>Supabase</div>
+      <div class="ticker-item"><span>🐙</span>GitHub</div>
+      <div class="ticker-item"><span>☁️</span>AWS</div>
+      <!-- Duplicate for seamless loop -->
+      <div class="ticker-item"><span>🏢</span>Google</div>
+      <div class="ticker-item"><span>💼</span>Meta</div>
+      <div class="ticker-item"><span>💳</span>Stripe</div>
+      <div class="ticker-item"><span>🎬</span>Netflix</div>
+      <div class="ticker-item"><span>🏠</span>Airbnb</div>
+      <div class="ticker-item"><span>🛍️</span>Shopify</div>
+      <div class="ticker-item"><span>🎨</span>Figma</div>
+      <div class="ticker-item"><span>📝</span>Notion</div>
+      <div class="ticker-item"><span>▲</span>Vercel</div>
+      <div class="ticker-item"><span>⚡</span>Supabase</div>
+      <div class="ticker-item"><span>🐙</span>GitHub</div>
+      <div class="ticker-item"><span>☁️</span>AWS</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================
+     SECTION 3 · ABOUT INTRO
+====================================================== -->
+<section class="s">
+  <div class="container">
+    <div class="about-split">
+      <div class="about-img rev-l">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900&q=80&auto=format" alt="Students collaborating" loading="lazy"/>
+        <div style="position:absolute;inset:0;background:var(--grad);display:grid;place-items:center;font-size:5rem;z-index:-1;opacity:.6">🏫</div>
+        <div class="ab-badge">
+          <span class="ab-dot"></span><span>50,000+ students learning right now</span>
+        </div>
+      </div>
+      <div class="about-text rev-r">
+        <div class="s-eyebrow">About EduVerse</div>
+        <h2>Education reimagined for the modern learner</h2>
+        <p>We blend immersive content, mentorship, and project-based learning to help you build real skills that genuinely matter in today's rapidly changing world.</p>
+        <p>Since 2018, we've helped over 50,000 learners across 140 countries unlock new careers, build products, and transform their futures — one course at a time.</p>
+        <div class="chip-row">
+          <span class="chip">🎯 Outcome-driven</span>
+          <span class="chip">🌍 Global community</span>
+          <span class="chip">💡 Hands-on projects</span>
+        </div>
+        <div class="ab-stats">
+          <div class="ab-stat"><b>50K+</b><span>Students</span></div>
+          <div class="ab-stat"><b>300+</b><span>Courses</span></div>
+          <div class="ab-stat"><b>4.9★</b><span>Rating</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     SECTION 4 · COURSES
+====================================================== -->
+<section class="s alt">
+  <div class="container">
+    <div class="s-head reveal">
+      <div class="s-eyebrow">Popular Courses</div>
+      <h2 class="s-title">Find the course that fits your future</h2>
+      <p class="s-sub">From web development to AI — choose from hundreds of expertly-crafted, career-focused programs.</p>
+    </div>
+    <div class="courses-tabs reveal">
+      <button class="c-tab active">All</button>
+      <button class="c-tab">Web Dev</button>
+      <button class="c-tab">Design</button>
+      <button class="c-tab">Data & AI</button>
+      <button class="c-tab">Mobile</button>
+      <button class="c-tab">Cloud</button>
+    </div>
+    <div class="grid g3">
+      <div class="course-card reveal">
+        <div class="course-thumb">
+          <div class="course-thumb-placeholder ct1"></div>
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&q=80&auto=format" alt="Web Dev" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7"/>
+          <span class="c-level">Beginner → Pro</span>
+        </div>
+        <div class="course-body">
+          <span class="tag">Web Dev</span>
+          <h3>Full-Stack Web Development</h3>
+          <p style="color:var(--muted);font-size:.88rem;margin-top:6px">Master React, Node.js, and databases by building 8 production apps from scratch.</p>
+          <div class="course-meta"><span>⏱ 32 hrs · 48 lessons</span><span class="course-rating">★ 4.9</span></div>
+        </div>
+        <div class="course-enroll"><span class="course-price">$89</span><button class="enroll-btn">Enrol Now</button></div>
+      </div>
+      <div class="course-card reveal" style="transition-delay:.08s">
+        <div class="course-thumb">
+          <div class="course-thumb-placeholder ct2"></div>
+          <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&q=80&auto=format" alt="UI/UX Design" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7"/>
+          <span class="c-level">Intermediate</span>
+        </div>
+        <div class="course-body">
+          <span class="tag">Design</span>
+          <h3>UI/UX Design Mastery</h3>
+          <p style="color:var(--muted);font-size:.88rem;margin-top:6px">Figma, design systems, and user research — from wireframe concept to polished launch.</p>
+          <div class="course-meta"><span>⏱ 24 hrs · 36 lessons</span><span class="course-rating">★ 4.8</span></div>
+        </div>
+        <div class="course-enroll"><span class="course-price">$79</span><button class="enroll-btn">Enrol Now</button></div>
+      </div>
+      <div class="course-card reveal" style="transition-delay:.16s">
+        <div class="course-thumb">
+          <div class="course-thumb-placeholder ct3"></div>
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80&auto=format" alt="Data Science" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7"/>
+          <span class="c-level">All Levels</span>
+        </div>
+        <div class="course-body">
+          <span class="tag">Data</span>
+          <h3>Data Science with Python</h3>
+          <p style="color:var(--muted);font-size:.88rem;margin-top:6px">Pandas, ML, and data storytelling with real datasets and competitive Kaggle projects.</p>
+          <div class="course-meta"><span>⏱ 40 hrs · 60 lessons</span><span class="course-rating">★ 4.9</span></div>
+        </div>
+        <div class="course-enroll"><span class="course-price">$99</span><button class="enroll-btn">Enrol Now</button></div>
+      </div>
+      <div class="course-card reveal" style="transition-delay:.08s">
+        <div class="course-thumb">
+          <div class="course-thumb-placeholder ct4"></div>
+          <img src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=600&q=80&auto=format" alt="AI" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7"/>
+          <span class="c-level">Advanced</span>
+        </div>
+        <div class="course-body">
+          <span class="tag">AI</span>
+          <h3>AI &amp; Machine Learning</h3>
+          <p style="color:var(--muted);font-size:.88rem;margin-top:6px">Deep learning, LLMs, and deploying intelligent models to production at scale.</p>
+          <div class="course-meta"><span>⏱ 38 hrs · 55 lessons</span><span class="course-rating">★ 5.0</span></div>
+        </div>
+        <div class="course-enroll"><span class="course-price">$109</span><button class="enroll-btn">Enrol Now</button></div>
+      </div>
+      <div class="course-card reveal" style="transition-delay:.16s">
+        <div class="course-thumb">
+          <div class="course-thumb-placeholder ct5"></div>
+          <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&q=80&auto=format" alt="Mobile" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7"/>
+          <span class="c-level">Intermediate</span>
+        </div>
+        <div class="course-body">
+          <span class="tag">Mobile</span>
+          <h3>iOS &amp; Android Apps</h3>
+          <p style="color:var(--muted);font-size:.88rem;margin-top:6px">Build cross-platform apps with React Native and ship confidently to both app stores.</p>
+          <div class="course-meta"><span>⏱ 28 hrs · 42 lessons</span><span class="course-rating">★ 4.7</span></div>
+        </div>
+        <div class="course-enroll"><span class="course-price">$89</span><button class="enroll-btn">Enrol Now</button></div>
+      </div>
+      <div class="course-card reveal" style="transition-delay:.24s">
+        <div class="course-thumb">
+          <div class="course-thumb-placeholder ct6"></div>
+          <img src="https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?w=600&q=80&auto=format" alt="Cloud" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7"/>
+          <span class="c-level">Intermediate → Pro</span>
+        </div>
+        <div class="course-body">
+          <span class="tag">Cloud</span>
+          <h3>Cloud &amp; DevOps</h3>
+          <p style="color:var(--muted);font-size:.88rem;margin-top:6px">AWS, Docker, Kubernetes — deploy scalable, resilient systems with full confidence.</p>
+          <div class="course-meta"><span>⏱ 30 hrs · 44 lessons</span><span class="course-rating">★ 4.8</span></div>
+        </div>
+        <div class="course-enroll"><span class="course-price">$99</span><button class="enroll-btn">Enrol Now</button></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:36px" class="reveal">
+      <button class="btn primary" style="padding:13px 28px;font-size:1rem">Browse All 300+ Courses →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     SECTION 5 · INSTRUCTORS
+====================================================== -->
+<section class="s">
+  <div class="container">
+    <div class="s-head reveal">
+      <div class="s-eyebrow">Meet the Instructors</div>
+      <h2 class="s-title">Learn from industry-leading experts</h2>
+      <p class="s-sub">Practitioners from Google, Meta, Stripe, and top startups — teaching exactly what they do every day.</p>
+    </div>
+    <div class="instr-grid">
+      <div class="instr-card reveal">
+        <div class="instr-av ia1">SC</div>
+        <h3>Sarah Chen</h3>
+        <div class="instr-role">Senior Engineer @ Google</div>
+        <div class="instr-bio">Full-Stack & Web Performance specialist. Her courses are famous for real-world depth and career impact.</div>
+        <div class="instr-stats">
+          <div class="instr-stat"><b>12K+</b><span>Students</span></div>
+          <div class="instr-stat"><b>4.9★</b><span>Rating</span></div>
+          <div class="instr-stat"><b>3</b><span>Courses</span></div>
+        </div>
+      </div>
+      <div class="instr-card reveal" style="transition-delay:.1s">
+        <div class="instr-av ia2">MR</div>
+        <h3>Marcus Reed</h3>
+        <div class="instr-role">Design Lead @ Stripe</div>
+        <div class="instr-bio">Believes great design is the most powerful teaching tool. His UI/UX Mastery course has a 97% completion rate.</div>
+        <div class="instr-stats">
+          <div class="instr-stat"><b>9K+</b><span>Students</span></div>
+          <div class="instr-stat"><b>4.8★</b><span>Rating</span></div>
+          <div class="instr-stat"><b>2</b><span>Courses</span></div>
+        </div>
+      </div>
+      <div class="instr-card reveal" style="transition-delay:.2s">
+        <div class="instr-av ia3">AP</div>
+        <h3>Aisha Patel</h3>
+        <div class="instr-role">ML Researcher @ OpenAI</div>
+        <div class="instr-bio">Built our AI & Data Science track from the ground up. Former Kaggle Grandmaster with 15+ published papers.</div>
+        <div class="instr-stats">
+          <div class="instr-stat"><b>14K+</b><span>Students</span></div>
+          <div class="instr-stat"><b>5.0★</b><span>Rating</span></div>
+          <div class="instr-stat"><b>4</b><span>Courses</span></div>
+        </div>
+      </div>
+      <div class="instr-card reveal" style="transition-delay:.3s">
+        <div class="instr-av ia4">JK</div>
+        <h3>James Kim</h3>
+        <div class="instr-role">DevOps Lead @ Netflix</div>
+        <div class="instr-bio">Architected systems serving 200M+ users. His Cloud & DevOps course is the most-enrolled on the platform.</div>
+        <div class="instr-stats">
+          <div class="instr-stat"><b>11K+</b><span>Students</span></div>
+          <div class="instr-stat"><b>4.8★</b><span>Rating</span></div>
+          <div class="instr-stat"><b>3</b><span>Courses</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     SECTION 6 · FEATURES / WHY EDUVERSE
+====================================================== -->
+<section class="s alt">
+  <div class="container">
+    <div class="s-head reveal">
+      <div class="s-eyebrow">Why EduVerse</div>
+      <h2 class="s-title">Everything you need to succeed</h2>
+      <p class="s-sub">A platform built around how people actually learn — flexible, social, and relentlessly outcome-driven.</p>
+    </div>
+    <div class="feat-split">
+      <div class="feat-list">
+        <div class="feat-item reveal"><div class="feat-ico fi1">📚</div><div class="feat-text"><h4>Lifetime Access</h4><p>Buy once, learn forever. Every course stays in your library including all future content updates — no subscription needed.</p></div></div>
+        <div class="feat-item reveal" style="transition-delay:.08s"><div class="feat-ico fi2">🏆</div><div class="feat-text"><h4>Verified Certificates</h4><p>Earn shareable, blockchain-verified certificates recognised by 400+ partner employers worldwide.</p></div></div>
+        <div class="feat-item reveal" style="transition-delay:.16s"><div class="feat-ico fi3">👥</div><div class="feat-text"><h4>1-on-1 Mentorship</h4><p>Pair with senior practitioners who review your work, answer questions, and guide your career path in real time.</p></div></div>
+        <div class="feat-item reveal" style="transition-delay:.24s"><div class="feat-ico fi4">📱</div><div class="feat-text"><h4>Learn Anywhere</h4><p>Mobile-first, offline-capable, and beautiful on every device — your courses travel with you wherever life takes you.</p></div></div>
+        <div class="feat-item reveal" style="transition-delay:.32s"><div class="feat-ico fi5">⚡</div><div class="feat-text"><h4>Weekly Live Sessions</h4><p>Join live workshops and Q&amp;A sessions with instructors and peers every week — learning together is faster.</p></div></div>
+        <div class="feat-item reveal" style="transition-delay:.4s"><div class="feat-ico fi6">🎁</div><div class="feat-text"><h4>Career Support</h4><p>Resume reviews, mock interviews, and direct introductions to hiring partners who value EduVerse graduates.</p></div></div>
+      </div>
+      <div class="feat-visual rev-r">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&q=80&auto=format" alt="EduVerse platform" loading="lazy"/>
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(99,102,241,.25),rgba(6,182,212,.15));z-index:1"></div>
+        <div class="feat-badges">
+          <div class="fv-b">🎓 50,000+ active learners right now</div>
+          <div class="fv-b">⭐ 4.9 average course rating</div>
+          <div class="fv-b">🚀 New course added every week</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     SECTION 7 · ACHIEVEMENTS
+====================================================== -->
+<section class="achv">
+  <div class="achv-bg"></div>
+  <div class="achv-glow"></div>
+  <div class="achv-particles" id="achvParticles"></div>
+  <div class="container">
+    <div class="s-head reveal">
+      <div class="s-eyebrow">Our Achievements</div>
+      <h2 class="s-title" style="color:#fff">Numbers that tell our story</h2>
+      <p class="s-sub">A community growing every day — across continents, careers, and dreams.</p>
+    </div>
+    <div class="achv-grid">
+      <div class="achv-item reveal"><span class="achv-icon">🎓</span><b class="achv-num counter" data-target="50000">0</b><span class="achv-label">Students Enrolled</span></div>
+      <div class="achv-item reveal" style="transition-delay:.1s"><span class="achv-icon">📚</span><b class="achv-num counter" data-target="300">0</b><span class="achv-label">Premium Courses</span></div>
+      <div class="achv-item reveal" style="transition-delay:.2s"><span class="achv-icon">🌍</span><b class="achv-num counter" data-target="140">0</b><span class="achv-label">Countries Reached</span></div>
+      <div class="achv-item reveal" style="transition-delay:.3s"><span class="achv-icon">⭐</span><b class="achv-num">4.9★</b><span class="achv-label">Average Rating</span></div>
+      <div class="achv-item reveal" style="transition-delay:.1s"><span class="achv-icon">👩‍🏫</span><b class="achv-num counter" data-target="120">0</b><span class="achv-label">Expert Instructors</span></div>
+      <div class="achv-item reveal" style="transition-delay:.2s"><span class="achv-icon">💼</span><b class="achv-num counter" data-target="400">0</b><span class="achv-label">Hiring Partners</span></div>
+      <div class="achv-item reveal" style="transition-delay:.3s"><span class="achv-icon">🏆</span><b class="achv-num counter" data-target="98">0</b><span class="achv-label">% Satisfaction</span></div>
+      <div class="achv-item reveal" style="transition-delay:.4s"><span class="achv-icon">📅</span><b class="achv-num counter" data-target="7">0</b><span class="achv-label">Years of Growth</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     SECTION 8 · TESTIMONIALS
+====================================================== -->
+<section class="s alt">
+  <div class="container">
+    <div class="s-head reveal">
+      <div class="s-eyebrow">Testimonials</div>
+      <h2 class="s-title">Loved by learners worldwide</h2>
+      <p class="s-sub">Real people, real transformations. Thousands of students have used EduVerse to change their careers and their lives.</p>
+    </div>
+    <div class="t-grid">
+      <div class="t-card reveal">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"EduVerse changed my career. I landed a senior dev role just 3 months after finishing the Full-Stack course — the project-based approach is unmatched."</p>
+        <div class="t-who"><div class="t-av" style="background:var(--grad)">EM</div><div><strong>Emma Müller</strong><small>Software Engineer · Berlin</small></div></div>
+      </div>
+      <div class="t-card reveal" style="transition-delay:.1s">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"The mentorship made all the difference. Real feedback from a real practitioner changed the trajectory of my career in ways no YouTube tutorial ever could."</p>
+        <div class="t-who"><div class="t-av" style="background:linear-gradient(135deg,#10b981,#06b6d4)">RS</div><div><strong>Rahul Singh</strong><small>Data Scientist · Bangalore</small></div></div>
+      </div>
+      <div class="t-card reveal" style="transition-delay:.2s">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"Beautiful UI, world-class content. I tell every aspiring designer to start here. The certificate opened doors at companies I'd only dreamed of working for."</p>
+        <div class="t-who"><div class="t-av" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">LA</div><div><strong>Lucia Alvarez</strong><small>Product Designer · Madrid</small></div></div>
+      </div>
+      <div class="t-card reveal" style="transition-delay:.1s">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"Switched careers at 35 using EduVerse. The career support team helped me prep for interviews and I landed my dream role within 2 months of completing the course."</p>
+        <div class="t-who"><div class="t-av" style="background:linear-gradient(135deg,#8b5cf6,#ec4899)">JB</div><div><strong>James Brown</strong><small>UX Designer · London</small></div></div>
+      </div>
+      <div class="t-card reveal" style="transition-delay:.2s">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"The AI course took me from zero ML knowledge to deploying my first model in production. My team at work was genuinely impressed with what I built in just 6 weeks."</p>
+        <div class="t-who"><div class="t-av" style="background:linear-gradient(135deg,#0ea5e9,#6366f1)">KL</div><div><strong>Kevin Lee</strong><small>ML Engineer · Toronto</small></div></div>
+      </div>
+      <div class="t-card reveal" style="transition-delay:.3s">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"Lifetime access is a game-changer. I revisit the DevOps module every few months as my team grows — it's like having a senior engineer on call for free."</p>
+        <div class="t-who"><div class="t-av" style="background:linear-gradient(135deg,#f43f5e,#f59e0b)">PM</div><div><strong>Priya Mehta</strong><small>DevOps Lead · Mumbai</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     SECTION 9 · EVENTS + BLOG
+====================================================== -->
+<section class="s">
+  <div class="container">
+    <div class="s-head reveal">
+      <div class="s-eyebrow">Stay Connected</div>
+      <h2 class="s-title">Events, meetups &amp; fresh ideas</h2>
+      <p class="s-sub">Join live workshops, attend community meetups, and explore tutorials from our instructors and learner community.</p>
+    </div>
+    <div class="eb-grid reveal">
+      <!-- Events -->
+      <div class="eb-col">
+        <h3>📅 Upcoming Events</h3>
+        <div class="event-item">
+          <div class="ev-date"><span class="ev-day">12</span><span class="ev-mon">Jun</span></div>
+          <div class="ev-body">
+            <span class="ev-tag evt-workshop">Workshop</span>
+            <h4>Building with AI Agents</h4>
+            <p>🕖 7:00 PM UTC · Online · Free for students</p>
+          </div>
+        </div>
+        <div class="event-item">
+          <div class="ev-date" style="background:linear-gradient(135deg,#10b981,#06b6d4)"><span class="ev-day">22</span><span class="ev-mon">Jun</span></div>
+          <div class="ev-body">
+            <span class="ev-tag evt-meetup">Meetup</span>
+            <h4>EduVerse Devs · London</h4>
+            <p>🕖 6:30 PM BST · Shoreditch · In-Person</p>
+          </div>
+        </div>
+        <div class="event-item">
+          <div class="ev-date" style="background:linear-gradient(135deg,#f59e0b,#ef4444)"><span class="ev-day">03</span><span class="ev-mon">Jul</span></div>
+          <div class="ev-body">
+            <span class="ev-tag evt-live">Live Class</span>
+            <h4>Design Systems at Scale</h4>
+            <p>🕖 5:00 PM UTC · Online · Certificate included</p>
+          </div>
+        </div>
+        <div class="event-item">
+          <div class="ev-date" style="background:linear-gradient(135deg,#8b5cf6,#ec4899)"><span class="ev-day">18</span><span class="ev-mon">Jul</span></div>
+          <div class="ev-body">
+            <span class="ev-tag evt-workshop">Workshop</span>
+            <h4>Data Visualisation with D3</h4>
+            <p>🕖 6:00 PM UTC · Online · Beginner-friendly</p>
+          </div>
+        </div>
+      </div>
+      <!-- Blog -->
+      <div class="eb-col">
+        <h3>✍️ From the Blog</h3>
+        <div class="blog-item">
+          <div class="blog-thumb" style="background:color-mix(in oklab,var(--accent) 12%,transparent)">📖</div>
+          <div class="blog-body">
+            <span class="tag" style="margin-bottom:5px">Guide</span>
+            <h4>How to learn anything in 30 days</h4>
+            <p>A practical framework for accelerated, genuinely deep learning that actually sticks.</p>
+            <div class="blog-meta">May 14 · 6 min read</div>
+          </div>
+        </div>
+        <div class="blog-item">
+          <div class="blog-thumb" style="background:color-mix(in oklab,#f59e0b 12%,transparent)">🚀</div>
+          <div class="blog-body">
+            <span class="tag" style="margin-bottom:5px;background:color-mix(in oklab,#f59e0b 12%,transparent);color:#d97706">Career</span>
+            <h4>From bootcamp to FAANG in 8 months</h4>
+            <p>What it really takes to land a top-tier engineering role — no fluff, just honest advice.</p>
+            <div class="blog-meta">May 8 · 9 min read</div>
+          </div>
+        </div>
+        <div class="blog-item">
+          <div class="blog-thumb" style="background:color-mix(in oklab,#8b5cf6 12%,transparent)">🤖</div>
+          <div class="blog-body">
+            <span class="tag" style="margin-bottom:5px;background:color-mix(in oklab,#8b5cf6 12%,transparent);color:#8b5cf6">AI</span>
+            <h4>LLMs explained simply</h4>
+            <p>A beginner-friendly tour of large language models, what they can do, and how to use them.</p>
+            <div class="blog-meta">Apr 30 · 5 min read</div>
+          </div>
+        </div>
+        <div class="blog-item">
+          <div class="blog-thumb" style="background:color-mix(in oklab,#10b981 12%,transparent)">🎨</div>
+          <div class="blog-body">
+            <span class="tag" style="margin-bottom:5px;background:color-mix(in oklab,#10b981 12%,transparent);color:#10b981">Design</span>
+            <h4>The 10 design principles every dev should know</h4>
+            <p>Visual hierarchy, spacing, and colour — the basics that make a huge difference in real products.</p>
+            <div class="blog-meta">Apr 22 · 7 min read</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     SECTION 10 · FAQ + CONTACT
+====================================================== -->
+<section class="s alt">
+  <div class="container">
+    <div class="s-head reveal">
+      <div class="s-eyebrow">Help & Contact</div>
+      <h2 class="s-title">Questions answered. Let's talk.</h2>
+      <p class="s-sub">Find quick answers below, or send us a message — we respond within one business day.</p>
+    </div>
+    <div class="faq-contact">
+      <!-- FAQ -->
+      <div class="faq-col rev-l">
+        <h3>Frequently asked questions</h3>
+        <div class="faq-item open">
+          <div class="faq-q" onclick="toggleFaq(this)"><span>Do I get lifetime access?</span><div class="faq-icon">+</div></div>
+          <div class="faq-a"><div class="faq-a-inner">Yes — every course you enrol in stays in your library forever, including all future content updates. Pay once, learn at your pace forever. No subscription required.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)"><span>Are certificates recognised by employers?</span><div class="faq-icon">+</div></div>
+          <div class="faq-a"><div class="faq-a-inner">Our blockchain-verified certificates are recognised by 400+ hiring partners including Google, Stripe, Shopify, and hundreds more. Many graduates cite the certificate as a key reason for hire.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)"><span>Can I learn at my own pace?</span><div class="faq-icon">+</div></div>
+          <div class="faq-a"><div class="faq-a-inner">All courses are fully self-paced. Watch, pause, and rewatch on your schedule. Optional live sessions are available each week but never required — you won't miss anything.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)"><span>Is there a money-back guarantee?</span><div class="faq-icon">+</div></div>
+          <div class="faq-a"><div class="faq-a-inner">Yes — a 30-day, no-questions-asked full refund on every course. If you're not satisfied for any reason, just reach out and we'll process it within 2 business days.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)"><span>How does 1-on-1 mentorship work?</span><div class="faq-icon">+</div></div>
+          <div class="faq-a"><div class="faq-a-inner">Mentorship is an add-on to any course. You'll be matched with a senior practitioner who holds weekly 45-minute video sessions, reviews your projects, and helps navigate your career.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)"><span>Do you offer team or corporate plans?</span><div class="faq-icon">+</div></div>
+          <div class="faq-a"><div class="faq-a-inner">Yes — team plans for companies of all sizes with centralised billing, progress dashboards, and custom learning paths. Contact our partnerships team for a tailored quote.</div></div>
+        </div>
+      </div>
+      <!-- Contact form -->
+      <div class="rev-r">
+        <div class="contact-form-card">
+          <div class="cf-title">Send us a message ✉️</div>
+          <div id="cfForm">
+            <div class="cf-row">
+              <div class="cf-f"><label>First name</label><input type="text" placeholder="Jane"/></div>
+              <div class="cf-f"><label>Last name</label><input type="text" placeholder="Doe"/></div>
+            </div>
+            <div class="cf-f"><label>Email address</label><input type="email" placeholder="jane@example.com"/></div>
+            <div class="cf-f">
+              <label>Topic</label>
+              <select>
+                <option value="">Choose a topic…</option>
+                <option>Course enquiry</option>
+                <option>Technical support</option>
+                <option>Partnership</option>
+                <option>Press / media</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="cf-f"><label>Message</label><textarea placeholder="Tell us how we can help…"></textarea></div>
+            <button class="cf-btn" onclick="submitCF(event)">Send Message →</button>
+          </div>
+          <div class="cf-success" id="cfSuccess">
+            <span>🎉</span>
+            <strong>Message sent!</strong>
+            <p style="color:var(--muted);font-size:.9rem;margin-top:6px;font-weight:400">We'll get back to you within one business day.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     CTA BAND
+====================================================== -->
+<section class="cta-band">
+  <div class="cta-band-bg"></div>
+  <div class="cta-band-overlay"></div>
+  <div class="cta-orb cta-o1"></div>
+  <div class="cta-orb cta-o2"></div>
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow-pill" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.28);margin-bottom:20px;display:inline-flex">🎓 Join 50,000+ learners worldwide</span>
+      <h2>Ready to start your learning journey?</h2>
+      <p>Explore our courses, meet your future mentors, and take the first step toward the career you deserve. It starts with a single click.</p>
+      <div class="cta-row">
+        <button class="btn-w">Browse All Courses →</button>
+        <button class="btn-gw">Talk to an Advisor</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================
+     FOOTER
+====================================================== -->
+<footer class="site">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a href="#" class="logo">
+          <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+          EduVerse
+        </a>
+        <p style="color:var(--muted);margin-top:14px;max-width:300px;font-size:.92rem">A modern educational portal helping learners build skills, careers, and futures — together.</p>
+        <div class="socials">
+          <a href="#" aria-label="Twitter"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 5.8c-.7.3-1.5.5-2.4.6.9-.5 1.5-1.3 1.9-2.3-.8.5-1.8.9-2.7 1-.8-.9-1.9-1.4-3.1-1.4-2.4 0-4.3 1.9-4.3 4.3 0 .3 0 .7.1 1C7.7 8.8 4.1 6.9 1.7 3.9c-.4.6-.6 1.4-.6 2.2 0 1.5.8 2.8 1.9 3.6-.7 0-1.4-.2-2-.5v.1c0 2.1 1.5 3.8 3.4 4.2-.4.1-.7.2-1.1.2-.3 0-.5 0-.8-.1.5 1.7 2.1 2.9 4 3-1.5 1.1-3.3 1.8-5.3 1.8H0c1.9 1.2 4.2 1.9 6.6 1.9 7.9 0 12.3-6.6 12.3-12.3v-.6c.9-.6 1.6-1.4 2.1-2.3z"/></svg></a>
+          <a href="#" aria-label="GitHub"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12c0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2 1-.3 2-.4 3-.4s2 .1 3 .4c2.3-1.6 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6C20.6 21.8 24 17.3 24 12c0-6.6-5.4-12-12-12z"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0H5C2.2 0 0 2.2 0 5v14c0 2.8 2.2 5 5 5h14c2.8 0 5-2.2 5-5V5c0-2.8-2.2-5-5-5zM8 19H5V8h3v11zM6.5 6.7C5.5 6.7 4.8 6 4.8 5s.7-1.7 1.7-1.7S8.2 4 8.2 5 7.5 6.7 6.5 6.7zM20 19h-3v-5.6c0-1.4-.5-2.3-1.7-2.3-.9 0-1.5.6-1.7 1.2-.1.2-.1.5-.1.8V19h-3V8h3v1.3c.4-.6 1.1-1.5 2.7-1.5 2 0 3.5 1.3 3.5 4.1V19z"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Learn</h4><ul><li><a href="#">Courses</a></li><li><a href="#">Instructors</a></li><li><a href="#">Events</a></li><li><a href="#">Blog</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Contact</a></li><li><a href="#">FAQ</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="#">Cookies</a></li><li><a href="#">Licenses</a></li></ul></div>
+    </div>
+    <div class="copyright">© 2026 EduVerse. Crafted with ♥ for curious minds everywhere.</div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+/* THEME */
+const root=document.documentElement;
+const themeBtn=document.getElementById('themeBtn');
+const saved=localStorage.getItem('theme');
+if(saved==='dark'||(!saved&&matchMedia('(prefers-color-scheme:dark)').matches)) root.classList.add('dark');
+function setIcon(){
+  const dark=root.classList.contains('dark');
+  themeBtn.innerHTML=dark
+    ?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
+    :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+}
+setIcon();
+themeBtn.addEventListener('click',()=>{root.classList.toggle('dark');localStorage.setItem('theme',root.classList.contains('dark')?'dark':'light');setIcon();});
+
+/* MOBILE MENU */
+const menuBtn=document.getElementById('menuBtn');
+const closeMenuBtn=document.getElementById('closeMenuBtn');
+const overlay=document.getElementById('mobOverlay');
+function openMenu(){overlay.style.display='flex';document.body.style.overflow='hidden';requestAnimationFrame(()=>overlay.classList.add('open'));}
+function closeMenu(){overlay.classList.remove('open');document.body.style.overflow='';setTimeout(()=>{if(!overlay.classList.contains('open'))overlay.style.display='none';},360);}
+menuBtn.addEventListener('click',openMenu);
+closeMenuBtn.addEventListener('click',closeMenu);
+overlay.addEventListener('click',e=>{if(e.target===overlay)closeMenu();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
+
+/* COURSE TABS */
+document.querySelectorAll('.c-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.c-tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+
+/* SCROLL ANIMATIONS + COUNTERS */
+const countersStarted=new WeakSet();
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting) return;
+    e.target.classList.add('in');
+    e.target.querySelectorAll('.counter[data-target]').forEach(el=>{
+      if(countersStarted.has(el)) return;
+      countersStarted.add(el);
+      const target=+el.dataset.target;let cur=0;
+      const step=Math.max(1,Math.ceil(target/60));
+      const timer=setInterval(()=>{
+        cur=Math.min(cur+step,target);
+        if(target>=1000) el.textContent=(cur/1000).toFixed(0)+'K+';
+        else if(target===98) el.textContent=cur+'%';
+        else if(target===7) el.textContent=cur;
+        else el.textContent=cur+'+';
+        if(cur>=target) clearInterval(timer);
+      },22);
+    });
+    io.unobserve(e.target);
+  });
+},{threshold:.1});
+document.querySelectorAll('.reveal,.rev-l,.rev-r,.rev-scale').forEach(el=>io.observe(el));
+
+/* FAQ */
+function toggleFaq(el){
+  const item=el.closest('.faq-item');
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!isOpen) item.classList.add('open');
+}
+
+/* CONTACT FORM */
+function submitCF(e){
+  e.preventDefault();
+  document.getElementById('cfForm').style.display='none';
+  document.getElementById('cfSuccess').style.display='block';
+}
+
+/* SCROLL TO TOP */
+const toTop=document.getElementById('toTop');
+window.addEventListener('scroll',()=>toTop.classList.toggle('show',scrollY>400),{passive:true});
+toTop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+
+/* PARTICLES */
+(function(){
+  const c=document.getElementById('achvParticles');
+  if(!c) return;
+  for(let i=0;i<22;i++){
+    const p=document.createElement('div');
+    const s=Math.random()*5+2;
+    p.className='pt';
+    p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation:float ${5+Math.random()*9}s ease-in-out infinite ${Math.random()*5}s`;
+    c.appendChild(p);
+  }
+})();
+</script>
+</body>
+</html>
